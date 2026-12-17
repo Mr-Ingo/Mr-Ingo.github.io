@@ -1,0 +1,83 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: var(--tg-theme-bg-color, #17212b);
+    color: var(--tg-theme-text-color, white);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game {
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+.balance {
+    margin: 30px 0;
+}
+
+.balance h2 {
+    font-size: 45px;
+    margin: 10px;
+    color: #f5bd45;
+}
+
+.coin {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(145deg, #ffe17b, #f3a623);
+    font-size: 90px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #bd7d19;
+    transition: transform 0.1s;
+}
+
+.coin:active {
+    transform: scale(0.94);
+    box-shadow: 0 3px 0 #bd7d19;
+}
+
+.upgrade {
+    margin-top: 40px;
+    padding: 20px;
+    border-radius: 15px;
+    background: var(--tg-theme-secondary-bg-color, #263746);
+}
+
+button {
+    cursor: pointer;
+}
+
+#upgradeButton {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--tg-theme-button-color, #3390ec);
+    color: var(--tg-theme-button-text-color, white);
+    font-size: 15px;
+}
+
+.reset {
+    margin-top: 25px;
+    padding: 10px 15px;
+    border: 1px solid #e05252;
+    border-radius: 10px;
+    background: transparent;
+    color: #e05252;
+}

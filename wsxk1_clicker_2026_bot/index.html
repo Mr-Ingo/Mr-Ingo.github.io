@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Clicker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Подключение Telegram Mini Apps -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <div class="game">
+        <h1>💰 Кликер</h1>
+
+        <div class="balance">
+            <span>Ваш баланс</span>
+            <h2 id="coins">0</h2>
+            <span>монет</span>
+        </div>
+
+        <button id="clickButton" class="coin">
+            💰
+        </button>
+
+        <p>Нажимайте на монету, чтобы заработать!</p>
+
+        <div class="upgrade">
+            <h3>Улучшения</h3>
+
+            <p>
+                Сила клика:
+                <span id="power">1</span>
+            </p>
+
+            <button id="upgradeButton">
+                Улучшить за <span id="price">50</span> монет
+            </button>
+        </div>
+
+        <button id="resetButton" class="reset">
+            Сбросить прогресс
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
