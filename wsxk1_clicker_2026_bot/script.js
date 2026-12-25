@@ -1,23 +1,30 @@
 
-const tg = window.Telegram.WebApp;
+const tg = window.Telegram?.WebApp;
 
-// Подготовка Telegram Mini App
-tg.ready();
-tg.expand();
+tg?.ready();
+tg?.expand();
 
-// Получение сохранённого прогресса
+// Загрузка сохранённого прогресса
 let coins = Number(localStorage.getItem("coins")) || 0;
 let power = Number(localStorage.getItem("power")) || 1;
 let price = Number(localStorage.getItem("price")) || 50;
 
-// Элементы HTML
+let workers = Number(localStorage.getItem("workers")) || 0;
+let workerPrice = Number(localStorage.getItem("workerPrice")) || 100;
+
+// Элементы интерфейса
 const coinsElement = document.getElementById("coins");
 const powerElement = document.getElementById("power");
 const priceElement = document.getElementById("price");
 
+const workersElement = document.getElementById("workersCount");
+const incomeElement = document.getElementById("income");
+const workerPriceElement = document.getElementById("workerPrice");
+
 const clickButton = document.getElementById("clickButton");
 const upgradeButton = document.getElementById("upgradeButton");
 const resetButton = document.getElementById("resetButton");
+const buyWorkerButton = document.getElementById("buyWorkerButton");
 
 // Обновление интерфейса
 function update() {
@@ -25,47 +32,69 @@ function update() {
     powerElement.textContent = power;
     priceElement.textContent = price;
 
-    // Сохранение прогресса
+    workersElement.textContent = workers;
+    incomeElement.textContent = workers;
+    workerPriceElement.textContent = workerPrice;
+
+    buyWorkerButton.disabled = coins < workerPrice;
+
     localStorage.setItem("coins", coins);
     localStorage.setItem("power", power);
     localStorage.setItem("price", price);
+    localStorage.setItem("workers", workers);
+    localStorage.setItem("workerPrice", workerPrice);
 }
 
 // Нажатие на монету
 clickButton.addEventListener("click", function() {
     coins += power;
-
-    tg.HapticFeedback.impactOccurred("light");
-
     update();
 });
 
-// Покупка улучшения
+// Улучшение силы клика
 upgradeButton.addEventListener("click", function() {
     if (coins >= price) {
         coins -= price;
-
         power++;
         price = Math.floor(price * 1.5);
 
         update();
     } else {
-        tg.showAlert("Недостаточно монет!");
+        alert("Недостаточно монет!");
     }
 });
 
-// Сброс прогресса
-resetButton.addEventListener("click", function() {
-    tg.showConfirm("Вы действительно хотите сбросить прогресс?", function(confirmed) {
-        if (confirmed) {
-            coins = 0;
-            power = 1;
-            price = 50;
+// Покупка рабочего
+buyWorkerButton.addEventListener("click", function() {
+    if (coins >= workerPrice) {
+        coins -= workerPrice;
+        workers++;
 
-            update();
-        }
-    });
+        workerPrice = Math.ceil(workerPrice * 1.25);
+
+        update();
+    }
 });
 
-// Первоначальное отображение
+// Пассивный доход каждую секунду
+setInterval(function() {
+    if (workers > 0) {
+        coins += workers;
+        update();
+    }
+}, 1000);
+
+// Сброс прогресса
+resetButton.addEventListener("click", function() {
+    if (confirm("Сбросить весь прогресс?")) {
+        coins = 0;
+        power = 1;
+        price = 50;
+        workers = 0;
+        workerPrice = 100;
+
+        update();
+    }
+});
+
 update();
